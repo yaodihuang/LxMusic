@@ -3,7 +3,7 @@ name: Build iOS IPA
 on:
   push:
     branches:
-      - ios-adaptation
+      - main
     tags:
       - 'v*'
   workflow_dispatch:
@@ -14,9 +14,10 @@ permissions:
 jobs:
   build-ios-ipa:
     name: iOS IPA
-    runs-on: macos-14
+    runs-on: macos-15
     env:
       NO_FLIPPER: 1
+      IOS_DEVICE_ONLY: "1"
       IOS_SCHEME: LxMusicMobile
       IOS_WORKSPACE: ios/LxMusicMobile.xcworkspace
       IOS_BUNDLE_IDENTIFIER: cn.toside.music.mobile
@@ -31,6 +32,12 @@ jobs:
     steps:
       - name: Check out git repository
         uses: actions/checkout@v4
+
+      - name: Show Xcode environment
+        shell: bash
+        run: |
+          xcodebuild -version
+          ls -d /Applications/Xcode*.app || true
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -47,11 +54,31 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Cache CocoaPods downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/CocoaPods
+          key: ${{ runner.os }}-cocoapods-${{ hashFiles('ios/Podfile', 'package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-cocoapods-
+
       - name: Install CocoaPods dependencies
         shell: bash
         run: |
           cd ios
           bundle exec pod install --repo-update
+
+      - name: Upload Podfile.lock
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-podfile-lock
+          path: ios/Podfile.lock
+          if-no-files-found: ignore
+
+      - name: Prebuild Hermes JS bundle
+        shell: bash
+        run: npm run ios:embed-bundle
 
       - name: Read package version
         shell: bash

@@ -79,19 +79,26 @@ copy_headers
 rm -rf "$XCFRAMEWORK_PATH"
 
 compile_static_lib iphoneos arm64 "$DEVICE_BUILD_DIR" "-miphoneos-version-min=$IOS_MIN_VERSION"
-compile_static_lib iphonesimulator arm64 "$SIM_ARM64_DIR" "-mios-simulator-version-min=$IOS_MIN_VERSION"
-compile_static_lib iphonesimulator x86_64 "$SIM_X64_DIR" "-mios-simulator-version-min=$IOS_MIN_VERSION"
 
-rm -rf "$SIM_BUILD_DIR"
-mkdir -p "$SIM_BUILD_DIR"
-lipo -create \
-  "$SIM_ARM64_DIR/libLXLibFLAC.a" \
-  "$SIM_X64_DIR/libLXLibFLAC.a" \
-  -output "$SIM_BUILD_DIR/libLXLibFLAC.a"
+if [[ "${IOS_DEVICE_ONLY:-0}" == "1" ]]; then
+  xcodebuild -create-xcframework \
+    -library "$DEVICE_BUILD_DIR/libLXLibFLAC.a" -headers "$HEADERS_DIR" \
+    -output "$XCFRAMEWORK_PATH"
+else
+  compile_static_lib iphonesimulator arm64 "$SIM_ARM64_DIR" "-mios-simulator-version-min=$IOS_MIN_VERSION"
+  compile_static_lib iphonesimulator x86_64 "$SIM_X64_DIR" "-mios-simulator-version-min=$IOS_MIN_VERSION"
 
-xcodebuild -create-xcframework \
-  -library "$DEVICE_BUILD_DIR/libLXLibFLAC.a" -headers "$HEADERS_DIR" \
-  -library "$SIM_BUILD_DIR/libLXLibFLAC.a" -headers "$HEADERS_DIR" \
-  -output "$XCFRAMEWORK_PATH"
+  rm -rf "$SIM_BUILD_DIR"
+  mkdir -p "$SIM_BUILD_DIR"
+  lipo -create \
+    "$SIM_ARM64_DIR/libLXLibFLAC.a" \
+    "$SIM_X64_DIR/libLXLibFLAC.a" \
+    -output "$SIM_BUILD_DIR/libLXLibFLAC.a"
+
+  xcodebuild -create-xcframework \
+    -library "$DEVICE_BUILD_DIR/libLXLibFLAC.a" -headers "$HEADERS_DIR" \
+    -library "$SIM_BUILD_DIR/libLXLibFLAC.a" -headers "$HEADERS_DIR" \
+    -output "$XCFRAMEWORK_PATH"
+fi
 
 echo "Built $XCFRAMEWORK_PATH"
