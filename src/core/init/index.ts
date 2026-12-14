@@ -8,13 +8,11 @@ import dataInit from './dataInit'
 import initSync from './sync'
 import initCommonState from './common'
 import { initDeeplink } from './deeplink'
-import { initCarPlay } from '@/core/carplay'
 import { setApiSource } from '@/core/apiSource'
 import commonActions from '@/store/common/action'
 import settingState from '@/store/setting/state'
 import { bootLog } from '@/utils/bootLog'
 import { cheatTip } from '@/utils/tools'
-import { checkAnnouncement } from '@/core/announcement'
 import * as networkLyric from '@/core/networkLyric'
 import initUiMode from './uiMode'
 import { Platform } from 'react-native'
@@ -38,14 +36,7 @@ const handlePushedHomeScreen = async() => {
     showPactModal()
   }
 
-  // 延迟检查公告，确保导航已就绪（来自安卓分支）
-  setTimeout(() => {
-    try {
-      void checkAnnouncement(false)
-    } catch (err) {
-      console.error('[Announcement] Error calling checkAnnouncement:', err)
-    }
-  }, 2000)
+  // 已禁用启动公告弹窗
   networkLyric.init()
 }
 
@@ -79,8 +70,7 @@ export default async() => {
   bootLog('Player inited.')
   await dataInit(setting)
   bootLog('Data inited.')
-  initCarPlay()
-  bootLog('CarPlay inited.')
+  // CarPlay 已禁用
   await initDownloadPath(setting)
   bootLog('Download path inited.')
   await initCommonState(setting)

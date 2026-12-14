@@ -1,6 +1,6 @@
 const defaultSetting: LX.AppSetting = {
   version: '2.0',
-  'version.autoCheckUpdate': true,
+  'version.autoCheckUpdate': false,
   'common.isAutoTheme': false,
   'common.isDarkMode': false,
   'common.langId': null,
@@ -19,7 +19,7 @@ const defaultSetting: LX.AppSetting = {
   'common.kg_cookie': '',
   'common.yt_cookie': '',
   'common.lockLandscape': false,
-  'common.isEnableLog': true,
+  'common.isEnableLog': false,
   'common.isEnableSyncLog': false,
   'common.isEnableUserApiLog': false,
   'common.isEnableWebDAVLog': false,

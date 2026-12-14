@@ -63,22 +63,15 @@ export default {
     const { id, cookie } = await this.getListId(rawId)
     if (cookie) this.cookie = cookie
 
-    const requestObj_listDetail = httpFetch('https://music.163.com/weapi/v3/playlist/detail', {
-      method: 'post',
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36 Edg/108.0.1462.54',
-        origin: 'https://music.163.com',
-        Referer: 'https://music.163.com',
-        cookie: this.cookie,
-      },
-      form: weapi({
+    const requestObj_listDetail = eapiRequest(
+      '/api/v3/playlist/detail',
+      {
         id,
         n: this.limit_song,
         s: 8,
-        csrf_token: '',
-      }),
-    })
+      },
+      this.cookie
+    )
 
     const { statusCode, body } = await requestObj_listDetail.promise
     if (statusCode !== 200 || body.code !== this.successCode) {
