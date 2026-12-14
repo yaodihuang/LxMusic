@@ -35,7 +35,7 @@
                                 </subviews>
                             </stackView>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <color key="backgroundColor" red="0.97647058823529409" green="0.97647058823529409" blue="0.98431372549019602" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="Lau-St-ack" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="Lau-CX-001"/>
                             <constraint firstItem="Lau-St-ack" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" id="Lau-CY-001"/>

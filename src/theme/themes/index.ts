@@ -92,6 +92,22 @@ export const buildActiveThemeColors = (theme: LX.Theme): LX.ActiveTheme => {
     'bg-image': bgImg,
   };
 
+  if (theme.id === 'apple_white') {
+    activeTheme['c-app-background'] = 'rgba(249, 249, 251, 1)'
+    activeTheme['c-main-background'] = 'rgba(249, 249, 251, 1)'
+    activeTheme['c-content-background'] = 'rgba(249, 249, 251, 1)'
+    activeTheme['c-border-background'] = 'rgba(60, 60, 67, 0.12)'
+    activeTheme['c-list-header-border-bottom'] = 'rgba(60, 60, 67, 0.10)'
+    activeTheme['c-primary-background'] = 'rgba(118, 118, 128, 0.10)'
+    activeTheme['c-primary-background-hover'] = 'rgba(118, 118, 128, 0.16)'
+    activeTheme['c-primary-background-active'] = 'rgba(118, 118, 128, 0.22)'
+    activeTheme['c-primary-input-background'] = 'rgba(118, 118, 128, 0.12)'
+    activeTheme['c-button-background'] = 'rgba(250, 45, 72, 0.10)'
+    activeTheme['c-button-background-selected'] = 'rgba(250, 45, 72, 0.16)'
+    activeTheme['c-button-background-hover'] = 'rgba(250, 45, 72, 0.14)'
+    activeTheme['c-button-background-active'] = 'rgba(250, 45, 72, 0.20)'
+  }
+
   if (theme.isDark) {
     activeTheme['c-primary-font-active'] = activeTheme['c-000'];
   }
@@ -142,7 +158,7 @@ export const getTheme = async () => {
     theme = userThemes.find((theme) => theme.id == themeId)
     if (!theme) {
       themeId =
-        settingState.setting['theme.id'] == 'auto' && shouldUseDarkColors ? 'black' : 'green'
+        settingState.setting['theme.id'] == 'auto' && shouldUseDarkColors ? 'black' : 'apple_white'
       theme = themes.find((theme) => theme.id == themeId) as LX.Theme
     }
   }

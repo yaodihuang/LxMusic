@@ -179,11 +179,11 @@ const defaultSetting: LX.AppSetting = {
   'sync.webdav.path': '/LX_Music/',
   'sync.webdav.lastSyncTimeLists': 0,
 
-  'theme.id': 'green',
-  'theme.lightId': 'green',
+  'theme.id': 'apple_white',
+  'theme.lightId': 'apple_white',
   'theme.darkId': 'black',
   'theme.hideBgDark': false,
-  'theme.dynamicBg': true,
+  'theme.dynamicBg': false,
   'theme.blur': 18,
   'theme.fontShadow': false,
   'theme.sidebarDynamicBg': false,
@@ -195,9 +195,6 @@ const defaultSetting: LX.AppSetting = {
   'theme.subContainerOpacity': 50,
 }
 
-if (new Date().getMonth() < 2) {
-  defaultSetting['theme.id'] = 'happy_new_year'
-  defaultSetting['desktopLyric.style.lyricPlayedColor'] = 'rgba(255, 18, 34, 1)'
-}
+// 保持默认纯净素白主题，不在 1-2 月自动切换新年红主题
 
 export default defaultSetting

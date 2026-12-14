@@ -4,6 +4,25 @@ const { createThemeColors } = require('./utils')
 
 const defaultThemes = [
   {
+    id: 'apple_white',
+    name: '纯净素白',
+    isDark: false,
+    config: {
+      primary: 'rgb(250, 45, 72)',
+      font: 'rgb(28, 28, 30)',
+      'c-app-background': 'rgba(249, 249, 251, 1)',
+      'c-main-background': 'rgba(249, 249, 251, 1)',
+      'bg-image': '',
+      'bg-image-position': 'center',
+      'bg-image-size': 'cover',
+
+      'c-badge-primary': 'var(c-primary)',
+      'c-badge-secondary': '#6e6e73',
+      'c-badge-tertiary': '#8e8e93',
+      'c-liked': '#fa2d48',
+    },
+  },
+  {
     id: 'green',
     name: '绿意盎然',
     isDark: false,
